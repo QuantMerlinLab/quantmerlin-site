@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
 
 export default function QuantMerlinWebsite() {
   const services = [
@@ -23,7 +22,6 @@ export default function QuantMerlinWebsite() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111827] font-sans">
-      <SiteHeader />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
