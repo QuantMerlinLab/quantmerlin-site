@@ -1,20 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import SiteHeader from "@/components/SiteHeader";
 
 export default function QuantMerlinWebsite() {
-  const navItems = [
-  'ACCUEIL',
-  'ACADÉMIE',
-  'LIVRES',
-  'RECHERCHE',
-  'CAPITAL LAB',
-  'À PROPOS',
-  'CONTACT'
-  
-];
-
-
-
   const services = [
     {
       title: 'Analyse Quantitative',
@@ -36,168 +23,19 @@ export default function QuantMerlinWebsite() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111827] font-sans">
-      {/* Header */}
-<header className="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
-  <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
-    <div className="flex items-center gap-4">
-      
-      {/* Logo QMA - Version Bleu Nuit */}
-{/*<svg viewBox="0 0 100 100" className="w-12 h-12">*/}
-
-  {/* Cercle bleu nuit */}
-  {/*<circle
-  cx="50"
-  cy="50"
-  r="48"
-  fill="#0B1F3A"
-  stroke="#163A6B"
-  strokeWidth="2"*/}
-
-
-  {/* Triangle Q-M-A en blanc */}
-  {/*<text
-    x="50"
-    y="42"
-    textAnchor="middle"
-    fill="white"
-    fontWeight="900"
-    fontSize="14"
-    fontFamily="system-ui, sans-serif"
-  >
-    Q
-  </text>
-
-  <text
-    x="32"
-    y="68"
-    textAnchor="middle"
-    fill="white"
-    fontWeight="900"
-    fontSize="14"
-    fontFamily="system-ui, sans-serif"
-  >
-    M
-  </text>
-
-  <text
-    x="68"
-    y="68"
-    textAnchor="middle"
-    fill="white"
-    fontWeight="900"
-    fontSize="14"
-    fontFamily="system-ui, sans-serif"
-  >
-    A
-  </text>
-
-</svg>*/}
-
-<img
-  src="/logo/logo1.svg"
-  alt="QuantMerlin Analytics"
-  className="h-12 w-auto"
-/>
-    </div>
-
-    <div className="hidden lg:flex flex-1 max-w-md mx-8">
-  <div className="relative w-full">
-
-    <input
-      type="text"
-      placeholder="Rechercher une analyse..."
-      className="
-        w-full
-        rounded-full
-        border
-        border-slate-300
-        bg-white
-        py-2
-        pl-12
-        pr-4
-        text-sm
-        text-[#0B1F3A]
-        outline-none
-        focus:border-[#163A6B]
-        focus:ring-2
-        focus:ring-[#163A6B]/20
-        transition
-      "
-    />
-
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-      />
-    </svg>
-
-  </div>
-</div>
-
-    {/* Navigation */}
-    <nav className="hidden xl:flex items-center gap-6 text-sm font-medium">
-      {navItems.map((item) => (
-        <a
-          key={item}
-          href={
-            item === 'ACCUEIL' ? '/' :
-            item === 'ACADÉMIE' ? '/academy' :
-            item === 'LIVRES' ? '/books' :
-            item === 'RECHERCHE' ? '/research' :
-            item === 'CAPITAL LAB' ? '/capital-lab' :
-            item === 'À PROPOS' ? '/about' :
-            item === 'CONTACT' ? '/contact' :
-            '/'
-          }
-          className="text-[#0B1F3A] hover:text-[#163A6B] transition duration-200"
-        >
-          {item}
-        </a>
-      ))}
-      {/* Avatar utilisateur */}
-  <div
-    className="
-      w-9
-      h-9
-      rounded-full
-      bg-[#163A6B]
-      text-white
-      flex
-      items-center
-      justify-center
-      font-bold
-      text-sm
-      cursor-pointer
-      hover:bg-[#0B1F3A]
-      transition
-    "
-  >
-    👤
-    </div>
-    </nav>
-  </div>
-</header>
+      <SiteHeader />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_top_right,_rgba(250,204,21,0.4),_transparent_40%)]"></div>
 
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-14 items-center">
+        <div className="max-w-7xl mx-auto px-6 py-14 sm:py-24 grid lg:grid-cols-2 gap-10 sm:gap-14 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-[#EEF4FA] text-[#163A6B] text-sm mb-6">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-[#EEF4FA] text-[#163A6B] text-xs sm:text-sm mb-6">
                Académie • Recherche • Intelligence Financière
             </div>
 
-            <h2 className="text-5xl md:text-6xl font-black leading-tight mb-6">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight mb-6 break-words">
               <span className="text-[#163A6B]">Prenez le contrôle de vos finances avec une{' '}
               approche professionnelle</span>
             </h2>
@@ -215,7 +53,7 @@ export default function QuantMerlinWebsite() {
   </Link>
 
   <Link
-    href="/analyse"
+    href="/Analyse"
     className="bg-[#163A6B] hover:bg-[#0B1F3A] text-white px-6 py-3 rounded-2xl font-bold transition inline-block"
   >
     📊 Découvrir nos analyses
@@ -223,7 +61,7 @@ export default function QuantMerlinWebsite() {
 </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-[2rem] p-10 shadow-lg">
+          <div className="bg-white border border-slate-200 rounded-[2rem] p-6 sm:p-10 shadow-lg">
           <h3 className="text-3xl font-bold text-[#0B1F3A] mb-8">
             Notre Mission
           </h3>
