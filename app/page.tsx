@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function QuantMerlinWebsite() {
   const navItems = [
@@ -41,20 +42,20 @@ export default function QuantMerlinWebsite() {
     <div className="flex items-center gap-4">
       
       {/* Logo QMA - Version Bleu Nuit */}
-<svg viewBox="0 0 100 100" className="w-12 h-12">
+{/*<svg viewBox="0 0 100 100" className="w-12 h-12">*/}
 
   {/* Cercle bleu nuit */}
-  <circle
+  {/*<circle
   cx="50"
   cy="50"
   r="48"
   fill="#0B1F3A"
   stroke="#163A6B"
-  strokeWidth="2"
-/>
+  strokeWidth="2"*/}
+
 
   {/* Triangle Q-M-A en blanc */}
-  <text
+  {/*<text
     x="50"
     y="42"
     textAnchor="middle"
@@ -90,15 +91,13 @@ export default function QuantMerlinWebsite() {
     A
   </text>
 
-</svg>
+</svg>*/}
 
-      <div>
-        <h1 className="text-lg font-bold tracking-wide leading-none">
-          <span className="block text-[#163A6B]">QUANTMERLIN</span>
-          <span className="block text-[#163A6B]">ANALYTICS</span>
-        </h1>
-      
-      </div>
+<img
+  src="/logo/logo1.svg"
+  alt="QuantMerlin Analytics"
+  className="h-12 w-auto"
+/>
     </div>
 
     <div className="hidden lg:flex flex-1 max-w-md mx-8">
