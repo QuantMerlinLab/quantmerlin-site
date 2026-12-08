@@ -59,7 +59,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Initiation à la cryptomonnaie", href: "/academy/crypto" },
       { label: "Marchés financiers", href: "/academy", soon: true },
       { label: "Économétrie", href: "/academy", soon: true },
-      { label: "Trading Forex", href: "/academy", soon: true },
+      { label: "Trading Forex", href: "/academy/forex" },
       { label: "CFD", href: "/academy", soon: true },
       { label: "Futures", href: "/academy", soon: true },
       { label: "Bourse : indices et matières premières", href: "/academy", soon: true },
