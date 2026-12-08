@@ -3,15 +3,79 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const NAV_ITEMS = [
-  { label: "ACCUEIL", href: "/" },
-  { label: "ACADÉMIE", href: "/academy" },
-  { label: "LIVRES", href: "/books" },
-  { label: "RECHERCHE", href: "/research" },
-  { label: "CAPITAL LAB", href: "/capital-lab" },
-  { label: "À PROPOS", href: "/about" },
-  { label: "CONTACT", href: "/contact" },
+type SubItem = { label: string; href: string; soon?: boolean };
+type NavItem = { label: string; href: string; children?: SubItem[] };
+
+// Menu principal : modifiez ici les libellés, les liens et les sous-rubriques
+const NAV_ITEMS: NavItem[] = [
+  {
+    label: "Vidéos",
+    href: "/videos",
+    children: [
+      { label: "Les grandes crises financières", href: "/videos" },
+      { label: "Vidéos de l’Académie", href: "/videos/academie" },
+    ],
+  },
+  {
+    label: "Recherche quantitative",
+    href: "/research",
+    children: [
+      { label: "Analyses de marché", href: "/Analyse" },
+      { label: "Livres et publications", href: "/books" },
+      { label: "Stratégies de trading", href: "/research", soon: true },
+    ],
+  },
+  {
+    label: "Gestion des risques",
+    href: "/risk-management",
+    children: [{ label: "Capital Lab", href: "/capital-lab" }],
+  },
+  {
+    label: "IA financière",
+    href: "/financial-ai",
+    children: [
+      { label: "Apprentissage automatique (machine learning, deep learning)", href: "/financial-ai", soon: true },
+      { label: "Analyse prédictive", href: "/financial-ai", soon: true },
+      { label: "Modèles de langage", href: "/financial-ai", soon: true },
+      { label: "Agents autonomes", href: "/financial-ai", soon: true },
+    ],
+  },
+  {
+    label: "Trading algorithmique",
+    href: "/trading-algorithmique",
+    children: [{ label: "Backtest de stratégies", href: "/trading-algorithmique", soon: true }],
+  },
+  {
+    label: "Académie",
+    href: "/academy",
+    children: [
+      { label: "Initiation à la cryptomonnaie", href: "/academy/crypto" },
+      { label: "Marchés financiers", href: "/academy", soon: true },
+      { label: "Économétrie", href: "/academy", soon: true },
+      { label: "Trading Forex", href: "/academy", soon: true },
+      { label: "CFD", href: "/academy", soon: true },
+      { label: "Futures", href: "/academy", soon: true },
+      { label: "Bourse : indices et matières premières", href: "/academy", soon: true },
+      { label: "Version Exclusive (manuel offert)", href: "/version-exclusive" },
+    ],
+  },
+  {
+    label: "Contact",
+    href: "/contact",
+    children: [
+      { label: "À propos", href: "/about" },
+      { label: "Nous contacter", href: "/contact" },
+    ],
+  },
 ];
+
+function SoonTag() {
+  return (
+    <span className="ml-2 shrink-0 rounded-full bg-[#D6AC54]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8892E]">
+      Bientôt
+    </span>
+  );
+}
 
 function SearchField({ className = "" }: { className?: string }) {
   return (
@@ -21,14 +85,7 @@ function SearchField({ className = "" }: { className?: string }) {
         placeholder="Rechercher une analyse..."
         className="w-full rounded-full border border-slate-300 bg-white py-2 pl-12 pr-4 text-sm text-[#0B1F3A] outline-none transition focus:border-[#163A6B] focus:ring-2 focus:ring-[#163A6B]/20"
       />
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     </div>
@@ -37,8 +94,8 @@ function SearchField({ className = "" }: { className?: string }) {
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
-  // Empêche la page de défiler derrière le menu ouvert
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -46,27 +103,58 @@ export default function SiteHeader() {
     };
   }, [open]);
 
+  const close = () => {
+    setOpen(false);
+    setOpenGroup(null);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6">
-        <Link href="/" className="flex items-center gap-4" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center" onClick={close}>
           <img src="/logo/logo1.svg" alt="QuantMerlin Analytics" className="h-12 w-auto" />
         </Link>
 
-        {/* Recherche : grands écrans */}
-        <div className="mx-8 hidden max-w-md flex-1 lg:flex">
-          <SearchField />
-        </div>
-
-        {/* Navigation : très grands écrans */}
-        <nav className="hidden items-center gap-6 text-sm font-medium xl:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link key={item.label} href={item.href} className="text-[#0B1F3A] transition duration-200 hover:text-[#163A6B]">
-              {item.label}
-            </Link>
+        {/* Menu ordinateur : sous-rubriques au survol ou au clavier */}
+        <nav className="hidden items-center gap-0 text-[13px] font-semibold min-[1360px]:flex" aria-label="Menu principal">
+          {NAV_ITEMS.map((item, index) => (
+            <div key={item.label} className="group relative">
+              <Link
+                href={item.href}
+                className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[#0B1F3A] transition hover:bg-[#EEF4FA] hover:text-[#163A6B]"
+              >
+                {item.label}
+                {item.children && (
+                  <svg className="h-3.5 w-3.5 opacity-60 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" />
+                  </svg>
+                )}
+              </Link>
+              {item.children && (
+                <div className={`invisible absolute ${index >= NAV_ITEMS.length - 2 ? "right-0" : "left-0"} top-full z-50 pt-2 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100`}>
+                  <div className="min-w-[16rem] max-w-[22rem] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                    {item.children.map((sub) => (
+                      <Link
+                        key={sub.label}
+                        href={sub.href}
+                        className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0B1F3A] transition hover:bg-[#EEF4FA] hover:text-[#163A6B]"
+                      >
+                        {sub.label}
+                        {sub.soon && <SoonTag />}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
-          <div className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#163A6B] text-sm font-bold text-white transition hover:bg-[#0B1F3A]">
-            👤
+          <div className="ml-3 flex shrink-0 items-center gap-2 border-l border-slate-200 pl-4">
+            <Link href="/sign-in" className="whitespace-nowrap rounded-lg px-3 py-2 text-[#163A6B] transition hover:bg-[#EEF4FA]">
+              Sign in
+            </Link>
+            <Link href="/sign-up" className="whitespace-nowrap rounded-xl bg-[#0B1F3A] px-4 py-2 text-white transition hover:bg-[#163A6B]">
+              Sign up
+            </Link>
           </div>
         </nav>
 
@@ -77,7 +165,7 @@ export default function SiteHeader() {
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1F3A] text-white transition hover:bg-[#163A6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163A6B] xl:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1F3A] text-white transition hover:bg-[#163A6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163A6B] min-[1360px]:hidden"
         >
           <span className="relative block h-4 w-5" aria-hidden="true">
             <span className={`absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? "top-[7px] rotate-45" : "top-0"}`} />
@@ -88,29 +176,64 @@ export default function SiteHeader() {
       </div>
 
       {/* Panneau du menu mobile */}
-      <div
-        id="menu-mobile"
-        hidden={!open}
-        className="border-t border-[#163A6B] bg-gradient-to-b from-[#0B1F3A] to-[#102B5C] xl:hidden"
-      >
+      <div id="menu-mobile" hidden={!open} className="border-t border-[#163A6B] bg-gradient-to-b from-[#0B1F3A] to-[#102B5C] min-[1360px]:hidden">
         <div className="mx-auto max-h-[calc(100vh-4.5rem)] max-w-7xl overflow-y-auto px-4 pb-8 pt-5 sm:px-6">
-          <SearchField className="lg:hidden" />
-          <nav className="mt-5 flex flex-col" aria-label="Menu principal">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-white/10 py-4 text-base font-semibold tracking-wide text-white transition hover:text-[#D6AC54]"
-              >
-                {item.label}
-                <span aria-hidden="true" className="text-[#D6AC54]">→</span>
-              </Link>
-            ))}
+          <div className="mb-4 grid grid-cols-2 gap-3">
+            <Link href="/sign-in" onClick={close} className="rounded-xl border border-white/30 px-4 py-2.5 text-center font-semibold text-white transition hover:bg-white/10">
+              Sign in
+            </Link>
+            <Link href="/sign-up" onClick={close} className="rounded-xl bg-white px-4 py-2.5 text-center font-semibold text-[#0B1F3A] transition hover:bg-[#EEF4FA]">
+              Sign up
+            </Link>
+          </div>
+          <SearchField />
+          <nav className="mt-4 flex flex-col" aria-label="Menu principal">
+            {NAV_ITEMS.map((item) => {
+              const expanded = openGroup === item.label;
+              return (
+                <div key={item.label} className="border-b border-white/10">
+                  <div className="flex items-center justify-between">
+                    <Link href={item.href} onClick={close} className="flex-1 py-4 text-base font-semibold text-white transition hover:text-[#D6AC54]">
+                      {item.label}
+                    </Link>
+                    {item.children ? (
+                      <button
+                        type="button"
+                        onClick={() => setOpenGroup(expanded ? null : item.label)}
+                        aria-expanded={expanded}
+                        aria-label={`${expanded ? "Masquer" : "Afficher"} les sous-rubriques de ${item.label}`}
+                        className="flex h-10 w-10 items-center justify-center rounded-lg text-[#D6AC54] hover:bg-white/10"
+                      >
+                        <svg className={`h-5 w-5 transition ${expanded ? "rotate-180" : ""}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" />
+                        </svg>
+                      </button>
+                    ) : (
+                      <span aria-hidden="true" className="px-3 text-[#D6AC54]">→</span>
+                    )}
+                  </div>
+                  {item.children && expanded && (
+                    <div className="mb-3 ml-1 border-l-2 border-[#D6AC54]/60 pl-4">
+                      {item.children.map((sub) => (
+                        <Link
+                          key={sub.label}
+                          href={sub.href}
+                          onClick={close}
+                          className="flex items-center justify-between py-2.5 text-[15px] text-white/85 transition hover:text-[#D6AC54]"
+                        >
+                          {sub.label}
+                          {sub.soon && <SoonTag />}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
           <Link
             href="/version-exclusive"
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="mt-6 block rounded-2xl bg-[#D6AC54] px-6 py-3 text-center font-bold text-[#0B1F3A] transition hover:bg-[#E6C277]"
           >
             📘 Recevoir la Version Exclusive

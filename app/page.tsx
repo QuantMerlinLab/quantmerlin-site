@@ -3,20 +3,20 @@ import Link from "next/link";
 export default function QuantMerlinWebsite() {
   const services = [
     {
-      title: 'Analyse Quantitative',
-      desc: 'Analyse avancée des marchés financiers basée sur les données et les modèles quantitatifs.'
+      title: 'Recherche quantitative',
+      desc: 'Analyses des marchés financiers fondées sur les données, les statistiques et les modèles quantitatifs.'
     },
     {
-      title: 'Trading Forex',
-      desc: 'Apprenez à trader les devises avec des stratégies professionnelles et structurées.'
+      title: 'Gestion des risques',
+      desc: 'Mesurer, modéliser et piloter le risque : volatilité, liquidité, crédit et scénarios de crise.'
     },
     {
-      title: 'Investissement Crypto',
-      desc: 'Comprenez les cryptomonnaies et développez une approche disciplinée des marchés.'
+      title: 'IA financière',
+      desc: 'L’intelligence artificielle appliquée à l’analyse des marchés et à la décision financière.'
     },
     {
-      title: 'Risk Modeling',
-      desc: 'Approches quantitatives pour mesurer, analyser et gérer le risque financier.'
+      title: 'Trading algorithmique',
+      desc: 'Concevoir, tester et encadrer des stratégies systématiques avec une gestion du risque rigoureuse.'
     }
   ];
 
@@ -29,34 +29,34 @@ export default function QuantMerlinWebsite() {
 
         <div className="max-w-7xl mx-auto px-6 py-14 sm:py-24 grid lg:grid-cols-2 gap-10 sm:gap-14 items-center">
           <div>
-            <div className="inline-flex max-w-full flex-wrap items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-[#EEF4FA] text-[#163A6B] text-xs sm:text-sm mb-6">
-               Académie • Recherche • Intelligence Financière
-            </div>
+            <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-slate-200 bg-[#EEF4FA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#163A6B] sm:text-sm">
+              Quantitative Finance &amp; Risk Analytics
+            </p>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight mb-6 break-words">
-              <span className="text-[#163A6B]">Prenez le contrôle de vos finances avec une{' '}
-              approche professionnelle</span>
-            </h2>
+            <h1 className="mb-6 break-words text-4xl font-black leading-tight text-[#0B1F3A] sm:text-5xl md:text-6xl">
+              Anticiper le risque et{' '}
+              <span className="text-[#163A6B]">préserver la richesse.</span>
+            </h1>
 
-            <p className="text-lg text-[#163A6B] leading-relaxed mb-8 max-w-2xl">
-              QuantMerlin Analytics accompagne les investisseurs et passionnés des marchés financiers grâce à une approche data-driven, quantitative et orientée gestion du risque.
+            <p className="mb-8 max-w-2xl text-lg leading-relaxed text-[#163A6B]">
+              Finance quantitative, modélisation des risques et intelligence artificielle au service de la décision financière.
             </p>
 
             <div className="flex flex-wrap gap-4">
-  <Link
-    href="/version-exclusive"
-    className="bg-[#163A6B] hover:bg-[#0B1F3A] text-white px-6 py-3 rounded-2xl font-bold transition inline-block"
-  >
-    📘 Recevoir la Version Exclusive
-  </Link>
+              <Link
+                href="/research"
+                className="inline-block rounded-2xl bg-[#163A6B] px-6 py-3 font-bold text-white transition hover:bg-[#0B1F3A]"
+              >
+                Découvrir nos recherches
+              </Link>
 
-  <Link
-    href="/Analyse"
-    className="bg-[#163A6B] hover:bg-[#0B1F3A] text-white px-6 py-3 rounded-2xl font-bold transition inline-block"
-  >
-    📊 Découvrir nos analyses
-  </Link>
-</div>
+              <Link
+                href="/academy"
+                className="inline-block rounded-2xl border-2 border-[#163A6B] px-6 py-3 font-bold text-[#163A6B] transition hover:bg-[#163A6B] hover:text-white"
+              >
+                Explorer nos formations
+              </Link>
+            </div>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-[2rem] p-6 sm:p-10 shadow-lg">
