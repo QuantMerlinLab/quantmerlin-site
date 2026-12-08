@@ -413,6 +413,7 @@ export default function ForexCoursePage() {
 
   const navBtn = (id: string, label: ReactNode) => (
     <button
+      key={id}
       type="button"
       aria-current={active === id ? "true" : undefined}
       onClick={() => setActive(id)}
