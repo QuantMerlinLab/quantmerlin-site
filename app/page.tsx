@@ -7,7 +7,7 @@ export default function QuantMerlinWebsite() {
       desc: 'Analyses des marchés financiers fondées sur les données, les statistiques et les modèles quantitatifs.'
     },
     {
-      title: 'Gestion des risques',
+      title: 'Risques & portefeuille',
       desc: 'Mesurer, modéliser et piloter le risque : volatilité, liquidité, crédit et scénarios de crise.'
     },
     {

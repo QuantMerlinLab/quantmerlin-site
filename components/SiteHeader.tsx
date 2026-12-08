@@ -26,9 +26,12 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    label: "Gestion des risques",
+    label: "Risques & portefeuille",
     href: "/risk-management",
-    children: [{ label: "Capital Lab", href: "/capital-lab" }],
+    children: [
+      { label: "Gestion de portefeuille", href: "/risk-management", soon: true },
+      { label: "Capital Lab", href: "/capital-lab" },
+    ],
   },
   {
     label: "IA financière",
@@ -38,12 +41,16 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Analyse prédictive", href: "/financial-ai", soon: true },
       { label: "Modèles de langage", href: "/financial-ai", soon: true },
       { label: "Agents autonomes", href: "/financial-ai", soon: true },
+      { label: "Gouvernance de l’IA", href: "/financial-ai", soon: true },
     ],
   },
   {
     label: "Trading algorithmique",
     href: "/trading-algorithmique",
-    children: [{ label: "Backtest de stratégies", href: "/trading-algorithmique", soon: true }],
+    children: [
+      { label: "Backtest de stratégies", href: "/trading-algorithmique", soon: true },
+      { label: "Optimisation de stratégies de trading", href: "/trading-algorithmique", soon: true },
+    ],
   },
   {
     label: "Académie",

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Gestion des risques | QuantMerlin Analytics",
+  title: "Risques & portefeuille | QuantMerlin Analytics",
   description: "Mesurer, modéliser et piloter le risque financier : volatilité, liquidité, crédit et scénarios de crise.",
 };
 
@@ -11,7 +11,7 @@ export default function Page() {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#D6AC54] sm:text-sm">
             QuantMerlin Analytics
           </p>
-          <h1 className="mb-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">Gestion des risques</h1>
+          <h1 className="mb-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">Risques &amp; portefeuille</h1>
           <p className="max-w-2xl text-lg leading-relaxed text-white/90">Mesurer, modéliser et piloter le risque financier : volatilité, liquidité, crédit et scénarios de crise.</p>
         </div>
       </section>
