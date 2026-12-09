@@ -206,10 +206,10 @@ const SECTIONS: Section[] = [
       <>
         <H>1.1 Qu’est-ce que le Forex ?</H>
         <p>Le <strong>Forex</strong> (<em>Foreign Exchange Market</em>, FX) est le marché mondial où s’échangent les monnaies. Il fonctionne principalement <strong>de gré à gré (OTC)</strong>, via des réseaux électroniques reliant des institutions financières, sans bourse centrale unique.</p>
-        <H>1.2 Le change dans la vie quotidienne</H>
+        <H>1.2 Échanger des devises au quotidien</H>
         <p>Un voyageur camerounais achète des euros avant son départ pour Paris. Un importateur de Douala achète des dollars pour régler son fournisseur. Un exportateur recevant des dollars peut les convertir en FCFA pour payer ses salariés. Chaque opération implique <strong>deux devises</strong>.</p>
         <H>1.3 Pourquoi échange-t-on des devises ?</H>
-        <p>Le change sert à régler des échanges internationaux, financer des activités, gérer des liquidités, couvrir des risques ou rechercher un gain sur les variations de cours. La spéculation n’est donc pas la seule motivation.</p>
+        <p>On échange des devises pour régler des opérations internationales, financer des activités, gérer des liquidités, couvrir des risques ou rechercher un gain sur les variations de cours. La spéculation n’est donc pas la seule motivation.</p>
         <H>1.4 Les principaux acteurs</H>
         <Table
           head={["Acteur", "Rôle"]}
@@ -220,7 +220,7 @@ const SECTIONS: Section[] = [
             ["Fonds et traders", "Investissement, couverture ou spéculation"],
           ]}
         />
-        <Box title="Réflexe QMA" tone="gold">Un gain de change n’est jamais garanti. Les frais, les variations de cours et les conditions d’exécution peuvent transformer une anticipation correcte en résultat défavorable.</Box>
+        <Box title="Réflexe QMA" tone="gold">Un gain sur les devises n’est jamais garanti. Les frais, les variations de cours et les conditions d’exécution peuvent transformer une anticipation correcte en résultat défavorable.</Box>
       </>
     ),
   },
@@ -281,7 +281,7 @@ const SECTIONS: Section[] = [
         <H>3.1 Les statistiques disponibles en 2026</H>
         <p>L’enquête triennale de la BRI mesure le volume quotidien moyen des transactions de change de gré à gré. En avril 2025, ce volume atteignait environ <strong>9 500 milliards USD</strong>, contre 7 500 milliards en avril 2022, soit une hausse d’environ 27 %. Les résultats définitifs ont été publiés en juin 2026 : il ne s’agit pas d’une mesure des transactions de décembre 2026.</p>
         <H>3.2 Comparaison avec les marchés financiers</H>
-        <p>Le marché mondial des actions représentait environ 700 milliards USD par jour au premier semestre 2025, selon la Fédération mondiale des bourses. Le change au comptant représentait environ 3 000 milliards USD par jour en avril 2025.</p>
+        <p>Le marché mondial des actions représentait environ 700 milliards USD par jour au premier semestre 2025, selon la Fédération mondiale des bourses. Le Forex au comptant représentait environ 3 000 milliards USD par jour en avril 2025.</p>
         <div className="my-5 space-y-3 rounded-xl border border-slate-200 bg-white p-5">
           {[["Actions mondiales", 0.7], ["Forex au comptant", 3], ["Forex total", 9.5]].map(([label, v]) => (
             <div key={label as string}>
@@ -458,7 +458,7 @@ export default function ForexCoursePage() {
               <>
                 <h2 ref={heading} tabIndex={-1} className="text-2xl font-black sm:text-3xl">Votre parcours</h2>
                 <p className="mt-4">Un voyageur de Yaoundé prépare son séjour en France. Un importateur de Douala doit payer une facture en dollars. Tous deux rencontrent le même marché : celui des changes. Pourtant, leurs risques ne sont pas identiques. Pourquoi ?</p>
-                <p className="mt-4">À la fin de ce module, vous saurez expliquer le Forex, lire une cotation, convertir des devises, comprendre la parité du franc CFA, mesurer une exposition au change et interpréter les statistiques mondiales.</p>
+                <p className="mt-4">À la fin de ce module, vous saurez expliquer le Forex, lire une cotation, convertir des devises, comprendre la parité du franc CFA, mesurer une exposition au risque de change et interpréter les statistiques mondiales.</p>
                 <Box title="Méthode de travail">Refaites les calculs, identifiez les hypothèses, puis répondez au quiz sans consulter le corrigé. Les simulations sont fictives sauf les données explicitement datées.</Box>
                 <button type="button" className={`mt-4 ${btn}`} onClick={() => setActive("1")}>Commencer la leçon 1 →</button>
               </>
