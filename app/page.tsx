@@ -1,25 +1,6 @@
 import Link from "next/link";
 
 export default function QuantMerlinWebsite() {
-  const services = [
-    {
-      title: 'Recherche quantitative',
-      desc: 'Analyses des marchés financiers fondées sur les données, les statistiques et les modèles quantitatifs.'
-    },
-    {
-      title: 'Risques & portefeuille',
-      desc: 'Mesurer, modéliser et piloter le risque : volatilité, liquidité, crédit et scénarios de crise.'
-    },
-    {
-      title: 'IA financière',
-      desc: 'L’intelligence artificielle appliquée à l’analyse des marchés et à la décision financière.'
-    },
-    {
-      title: 'Trading algorithmique',
-      desc: 'Concevoir, tester et encadrer des stratégies systématiques avec une gestion du risque rigoureuse.'
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111827] font-sans">
 
@@ -59,72 +40,62 @@ export default function QuantMerlinWebsite() {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-[2rem] p-6 sm:p-10 shadow-lg">
-          <h3 className="text-3xl font-bold text-[#0B1F3A] mb-8">
-            Notre Mission
-          </h3>
-
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <span className="text-3xl">📘</span>
-              <p className="font-semibold">
-                Formation en Finance Quantitative
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <span className="text-3xl">📊</span>
-              <p className="font-semibold">
-                Recherche et Analyse des Marchés
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <span className="text-3xl">⚖️</span>
-              <p className="font-semibold">
-                Gestion du Risque
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <span className="text-3xl">💡</span>
-              <p className="font-semibold">
-                Intelligence Financière
-              </p>
+          <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg sm:p-10">
+            <h3 className="mb-6 text-3xl font-bold text-[#0B1F3A]">Nos domaines d’expertise</h3>
+            <div className="space-y-2">
+              {[
+                { icon: "📊", titre: "Recherche quantitative", texte: "Modèles, données et analyses de marché", href: "/research" },
+                { icon: "⚖️", titre: "Risques & portefeuille", texte: "Mesurer le risque, construire et protéger un portefeuille", href: "/risk-management" },
+                { icon: "🤖", titre: "IA financière", texte: "Machine learning et IA au service de la décision", href: "/financial-ai" },
+                { icon: "⚙️", titre: "Trading algorithmique", texte: "Stratégies systématiques, backtests et optimisation", href: "/trading-algorithmique" },
+                { icon: "📘", titre: "Académie", texte: "Formations : cryptomonnaie, Forex, options et plus", href: "/academy" },
+              ].map((d) => (
+                <Link key={d.titre} href={d.href} className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-[#EEF4FA]">
+                  <span className="text-3xl" aria-hidden="true">{d.icon}</span>
+                  <span className="flex-1">
+                    <span className="block font-semibold text-[#0B1F3A]">{d.titre}</span>
+                    <span className="block text-sm text-slate-600">{d.texte}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-[#D6AC54] transition group-hover:translate-x-1">→</span>
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="text-[#163A6B] uppercase tracking-[0.3em] text-sm font-bold mb-4">Nos Expertises</p>
-
-            <h2 className="text-4xl md:text-5xl font-black text-[#0B1F3A] mb-6">
-              Une approche moderne de la finance quantitative
-            </h2>
-
-            <p className="text-[#374151] max-w-3xl mx-auto text-lg">
-              Développez vos compétences financières grâce à des méthodes structurées basées sur les données, les statistiques et les marchés globaux.
+      {/* À découvrir */}
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 text-center">
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#163A6B]">À découvrir</p>
+            <h2 className="mb-6 text-3xl font-black text-[#0B1F3A] sm:text-4xl md:text-5xl">Commencez dès aujourd’hui</h2>
+            <p className="mx-auto max-w-3xl text-lg text-[#374151]">
+              Des formations, des outils interactifs et des analyses pour comprendre les marchés et décider avec méthode.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
-            {services.map((service) => (
-              <div
-                key={service.title}
-                className="bg-[#0B1F3A] border border-[#163A6B]/30 shadow-lg hover:shadow-xl hover:border-[#163A6B] transition rounded-[2rem] p-8 hover:-translate-y-1 duration-300"
+          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+            {[
+              { icon: "₿", tag: "Disponible", titre: "Initiation à la cryptomonnaie", texte: "Comprendre Bitcoin, la blockchain et les risques d’une opération, avec vidéo, sous-titres et quiz.", href: "/academy/crypto" },
+              { icon: "💱", tag: "Disponible", titre: "Formation Forex", sous: "Des fondamentaux à la maîtrise des marchés des changes", texte: "Comprendre les marchés des changes, analyser leurs dynamiques, maîtriser les instruments financiers, développer des stratégies de trading et gérer efficacement les risques financiers.", href: "/academy/forex" },
+              { icon: "🎬", tag: "Série vidéo", titre: "Les grandes crises financières", texte: "Explorer l’histoire des crises financières, comprendre leurs mécanismes, identifier les signaux d’alerte et tirer les enseignements nécessaires pour mieux anticiper les risques.", href: "/videos" },
+              { icon: "📚", tag: "Bientôt", titre: "Bibliothèque de modèles", texte: "86 modèles de finance quantitative, du CAPM au deep learning, expliqués et illustrés.", href: "/research" },
+            ].map((c) => (
+              <Link
+                key={c.titre}
+                href={c.href}
+                className="group flex flex-col rounded-[2rem] border border-[#163A6B]/30 bg-[#0B1F3A] p-8 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#163A6B] hover:shadow-xl"
               >
-                <div className="w-16 h-16 rounded-2xl bg-[#163A6B] border border-[#274B7A] flex items-center justify-center text-white text-2xl mb-6">
-                  📈
+                <div className="mb-6 flex items-center justify-between">
+                  <span className={`flex h-16 w-16 items-center justify-center rounded-2xl border border-[#274B7A] bg-[#163A6B] ${c.icon === "₿" ? "text-4xl font-black text-[#D6AC54]" : "text-3xl"}`} aria-hidden="true">{c.icon}</span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${c.tag === "Bientôt" ? "bg-white/10 text-white/80" : "bg-[#D6AC54] text-[#0B1F3A]"}`}>{c.tag}</span>
                 </div>
-
-                <h3 className="text-2xl font-black text-white mb-4">{service.title}</h3>
-                <p className="text-white leading-relaxed">{service.desc}</p>
-              </div>
+                <h3 className="mb-3 text-2xl font-black text-white">{c.titre}</h3>
+                {c.sous && <p className="mb-3 font-semibold leading-snug text-[#D6AC54]">{c.sous}</p>}
+                <p className="flex-1 leading-relaxed text-white/90">{c.texte}</p>
+                <span className="mt-6 font-semibold text-[#D6AC54] transition group-hover:translate-x-1">Découvrir →</span>
+              </Link>
             ))}
           </div>
         </div>
