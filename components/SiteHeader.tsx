@@ -22,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
     children: [
       { label: "Analyses de marché", href: "/Analyse" },
       { label: "Livres et publications", href: "/books" },
-      { label: "Stratégies de trading", href: "/research", soon: true },
+      { label: "Stratégies de trading", href: "/research/strategies" },
       { label: "Bibliothèque de modèles", href: "/research", soon: true },
     ],
   },
