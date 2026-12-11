@@ -5,10 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /* ============================================================
    QuantMerlin Academy — Trading Forex — Module 01
    À placer dans : app/academy/forex/page.tsx
-   PDF du module : public/pdf/QMA_Forex_Module_01_Premium_2026.pdf
    ============================================================ */
 
-const PDF_MODULE = "/pdf/QMA_Forex_Module_01_Premium_2026.pdf";
 
 const th = "px-3 py-2 text-left font-semibold";
 const td = "px-3 py-2 align-top";
@@ -234,7 +232,7 @@ function ArchitectureForex() {
       <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#163A6B]">Accès au marché</p>
       <div className="grid gap-2 sm:grid-cols-3">
         <Node tone="gold">Prime brokers</Node>
-        <Node tone="gold">ECN et plateformes électroniques</Node>
+        <Node tone="gold">ECN <span className="font-normal">(réseaux électroniques de négociation)</span> et plateformes</Node>
         <Node tone="gold">Brokers</Node>
       </div>
       <Down />
@@ -245,7 +243,7 @@ function ArchitectureForex() {
         <Node tone="light">Particuliers</Node>
       </div>
       <div className="mt-4 rounded-xl border-2 border-dashed border-[#163A6B]/40 px-3 py-2 text-center text-sm text-[#163A6B]">
-        En appui de l’ensemble : <strong>infrastructures de règlement</strong> (ex. CLS) et <strong>chambres de compensation</strong> (CCP)
+        En appui de l’ensemble : <strong>infrastructures de règlement</strong>, comme CLS (<em>Continuous Linked Settlement</em>, système de règlement simultané des deux devises d’une transaction), et <strong>chambres de compensation</strong> (CCP, contreparties centrales)
       </div>
     </Schema>
   );
@@ -943,9 +941,6 @@ export default function ForexCoursePage() {
             {SECTIONS.map((s) => navBtn(s.id, <><span className="shrink-0 font-semibold tabular-nums text-blue-200">{s.id}</span><span>{s.title}</span></>))}
             {navBtn("quiz", <span>Quiz de fin de module</span>)}
             {navBtn("ressources", <span>Références et vocabulaire</span>)}
-            <a href={PDF_MODULE} download className="mt-4 block rounded-xl border border-[#D6AC54] px-4 py-2.5 text-center text-sm font-semibold text-[#D6AC54] transition hover:bg-[#D6AC54] hover:text-[#0B1F3A]">
-              Télécharger le module (PDF) ↓
-            </a>
           </nav>
 
           <article className="min-w-0 rounded-3xl border border-slate-200 bg-[#F8FAFC] p-5 leading-relaxed sm:p-8">
