@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { COOKIE_ELEVE, lireJeton } from "@/lib/acces-eleves";
 
+// Accès élève :
+//   /acces?jeton=…            → lien personnel envoyé à un élève ; ouvre le module jusqu'à la date de fin
 // Accès propriétaire :
 //   /acces?cle=VOTRE_CLE      → mémorise l'accès dans ce navigateur pendant 30 jours
 //   /acces?sortir=1           → retire l'accès de ce navigateur
@@ -27,6 +30,22 @@ export function GET(req: NextRequest) {
 
   if (params.has("sortir")) {
     res.cookies.delete("qma_access");
+    res.cookies.delete(COOKIE_ELEVE);
+    return res;
+  }
+
+  const jeton = params.get("jeton");
+  if (jeton) {
+    const acces = lireJeton(jeton);
+    if (acces) {
+      res.cookies.set(COOKIE_ELEVE, jeton, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        expires: acces.fin,
+      });
+    }
     return res;
   }
 

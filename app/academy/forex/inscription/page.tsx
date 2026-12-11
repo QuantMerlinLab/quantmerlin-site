@@ -6,7 +6,8 @@ export const metadata = {
 };
 
 // Tarif : à modifier ici uniquement
-const PRIX = "20 USD";
+const PRIX = "14 900 FCFA";
+const PRIX_USD = "25 USD";
 const DUREE = "30 jours";
 
 const INCLUS = [
@@ -32,7 +33,8 @@ export default function ForexInscriptionPage() {
         <div className="rounded-3xl border border-[#163A6B]/30 bg-[#0B1F3A] p-6 sm:p-10">
           <div className="mb-10 text-center">
             <p className="mb-2 text-white/90">Tarif de la formation</p>
-            <h2 className="text-6xl font-black text-[#D6AC54]">{PRIX}</h2>
+            <h2 className="text-5xl font-black text-[#D6AC54] sm:text-6xl">{PRIX}</h2>
+            <p className="mt-1 text-white/70">soit environ {PRIX_USD}</p>
             <p className="mt-2 text-lg font-semibold text-[#EEF4FA]">Pour {DUREE} d’accès</p>
             <p className="mx-auto mt-4 max-w-xl text-white/90">
               Après réception et vérification de votre paiement, nous vous envoyons par e-mail votre lien
@@ -62,9 +64,9 @@ export default function ForexInscriptionPage() {
               <p className="text-white/90">Numéro : +237 656 545 451</p>
             </div>
             <div className="rounded-2xl bg-[#EEF4FA] p-6">
-              <h3 className="mb-3 text-xl font-bold">📧 Après paiement</h3>
+              <h3 className="mb-3 text-xl font-bold"><span aria-hidden="true">✉</span> Après paiement</h3>
               <p className="mb-3 text-[#374151]">
-                Envoyez votre preuve de paiement en précisant « Formation Forex » à :
+                Envoyez votre preuve de paiement en précisant « Formation Forex » et l’adresse e-mail à laquelle recevoir votre accès, à :
               </p>
               <p className="font-bold text-[#163A6B]">contact@quantmerlinanalytics.com</p>
             </div>

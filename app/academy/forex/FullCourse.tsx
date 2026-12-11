@@ -9,6 +9,6 @@ import { LECONS_2_4 } from "./lecons-2-4";
 import Quiz from "./quiz";
 import { QUESTIONS } from "./quiz-questions";
 
-export default function FullCourse({ proprietaire = false }: { proprietaire?: boolean }) {
-  return <CourseShell sections={[LECON1, ...LECONS_2_4]} quiz={<Quiz questions={QUESTIONS} />} proprietaire={proprietaire} />;
+export default function FullCourse({ proprietaire = false, finAcces }: { proprietaire?: boolean; finAcces?: string }) {
+  return <CourseShell sections={[LECON1, ...LECONS_2_4]} quiz={<Quiz questions={QUESTIONS} />} proprietaire={proprietaire} finAcces={finAcces} />;
 }

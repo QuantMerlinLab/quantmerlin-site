@@ -9,7 +9,7 @@ const INSCRIPTION_URL = "/academy/forex/inscription";
 
 export type Verrou = { id: string; title: string };
 
-export default function CourseShell({ sections, locked = [], quiz = null, proprietaire = false }: { sections: Section[]; locked?: Verrou[]; quiz?: ReactNode; proprietaire?: boolean }) {
+export default function CourseShell({ sections, locked = [], quiz = null, proprietaire = false, finAcces }: { sections: Section[]; locked?: Verrou[]; quiz?: ReactNode; proprietaire?: boolean; finAcces?: string }) {
   const SECTIONS = sections;
   const [active, setActive] = useState<string>("intro");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -40,6 +40,14 @@ export default function CourseShell({ sections, locked = [], quiz = null, propri
             <a href="/acces?sortir=1" className="inline-flex rounded-full bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#D6AC54]" title="Cliquer pour retirer l’accès de ce navigateur">
               Accès propriétaire · se déconnecter
             </a>
+          )}
+          {proprietaire && (
+            <a href="/academy/forex/eleves" className="inline-flex rounded-full border border-[#D6AC54] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+              Créer un accès élève →
+            </a>
+          )}
+          {finAcces && (
+            <p className="inline-flex rounded-full bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#D6AC54]">Accès complet jusqu’au {finAcces}</p>
           )}
         </div>
         <h1 className="mb-5 text-4xl font-black md:text-6xl">Comprendre le <span className="text-[#163A6B]">marché Forex</span></h1>

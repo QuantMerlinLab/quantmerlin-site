@@ -147,7 +147,7 @@ export default function AcademyPage() {
 
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-3xl font-black text-[#EEF4FA]">
-                    20 USD / 30 jours
+                    14 900 FCFA / 30 jours
                   </span>
                 </div>
 
@@ -181,22 +181,45 @@ export default function AcademyPage() {
             </div>
 
             {/* Forex */}
-            <div className="bg-[#102B5C] text-white rounded-3xl border border-white/10 p-8 opacity-80">
+            <div className="bg-[#102B5C] text-white rounded-3xl border border-[#163A6B]/30 overflow-hidden hover:border-[#274B7A] transition">
 
-              <div className="text-5xl mb-5">📈</div>
+              <div className="bg-[#EEF4FA] text-[#163A6B] text-center py-2 font-bold">
+                Disponible
+              </div>
 
-              <h3 className="text-2xl font-bold mb-3">
-                Forex Fundamentals
-              </h3>
+              <div className="p-8">
 
-              <p className="text-white/90 mb-6">
-                Découvrez les bases du marché des devises.
-              </p>
+                <div className="text-5xl mb-5">💱</div>
 
-              <span className="inline-block bg-[#274B7A] px-4 py-2 rounded-xl text-sm">
-                Bientôt disponible
-              </span>
+                <h3 className="text-2xl font-bold mb-3">
+                  Formation Forex
+                </h3>
 
+                <p className="text-white/90 mb-6">
+                  Comprendre le marché des changes : taux, parité du FCFA, risque de change, couverture et effet de levier.
+                </p>
+
+                <div className="space-y-2 text-sm text-white/90 mb-8">
+                  <p>✓ 4 leçons</p>
+                  <p>✓ Simulateurs interactifs</p>
+                  <p>✓ Quiz corrigé (10 questions)</p>
+                  <p>✓ 30 jours d’accès</p>
+                </div>
+
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-3xl font-black text-[#EEF4FA]">
+                    14 900 FCFA / 30 jours
+                  </span>
+                </div>
+
+                <a
+                  href="/academy/forex"
+                  className="block text-center bg-[#163A6B] hover:bg-[#0B1F3A] text-white font-bold py-3 rounded-2xl transition"
+                >
+                  Voir le programme
+                </a>
+
+              </div>
             </div>
 
             {/* Risk */}

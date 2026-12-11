@@ -28,20 +28,22 @@ export default function CryptoInscriptionPage() {
               Tarif de la formation
             </p>
 
-            <h2 className="text-6xl font-black text-[#EEF4FA]">
-              20 USD
+            <h2 className="text-5xl sm:text-6xl font-black text-[#EEF4FA]">
+              14 900 FCFA
             </h2>
+
+            <p className="mt-1 text-white/70">
+              soit environ 25 USD
+            </p>
 
             <p className="mt-2 text-lg font-semibold text-[#EEF4FA]">
               Pour 30 jours d'accès
             </p>
 
             <p className="mt-4 max-w-xl mx-auto text-white/90">
-              Vos 30 jours d'accès commencent dès la confirmation de votre
-              paiement. À la fin de cette période, l'accès au cours se bloque
-              automatiquement. Si vous n'avez pas terminé la formation, un
-              nouveau paiement de 20 USD vous permet de reprendre le cours
-              pendant 30 jours.
+              Après réception et vérification de votre paiement, nous vous
+              contactons par e-mail pour activer votre accès au cours complet,
+              valable 30 jours.
             </p>
 
           </div>
@@ -79,7 +81,7 @@ export default function CryptoInscriptionPage() {
               </h3>
 
               <p className="text-[#374151] mb-3">
-                Envoyez votre preuve de paiement à :
+                Envoyez votre preuve de paiement en précisant « Initiation à la cryptomonnaie » et l’adresse e-mail à laquelle recevoir votre accès, à :
               </p>
 
               <p className="text-[#163A6B] font-bold">

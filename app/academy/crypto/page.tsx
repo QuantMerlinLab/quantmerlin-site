@@ -682,7 +682,7 @@ const courseModules = [
   },
 ];
 
-const coursePrice = "20 USD / 30 jours";
+const coursePrice = "14 900 FCFA / 30 jours";
 
 // Vidéos d'introduction des leçons du module 1.
 // Une leçon sans vidéo s'affiche normalement, sans lecteur vide.
