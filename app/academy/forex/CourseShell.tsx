@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Box, H, Table, type Section } from "./ui";
 
 // Lien du bouton « Débloquer la formation » : à remplacer par la page de paiement de la formation Forex
-const INSCRIPTION_URL = "/contact";
+const INSCRIPTION_URL = "/academy/forex/inscription";
 
 
 export type Verrou = { id: string; title: string };
@@ -60,8 +60,8 @@ export default function CourseShell({ sections, locked = [], quiz = null, propri
             <p className="px-3 pb-3 pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6AC54]">Module 01</p>
             {navBtn("intro", <span>Votre parcours</span>)}
             {SECTIONS.map((s) => navBtn(s.id, <><span className="shrink-0 font-semibold tabular-nums text-blue-200">{s.id}</span><span>{s.title}</span></>))}
-            {locked.map((v) => navBtn(v.id, <><span className="shrink-0 font-semibold tabular-nums text-blue-200">{v.id}</span><span className="flex-1">{v.title}</span><span aria-label="réservé">🔒</span></>))}
-            {navBtn("quiz", <><span className="flex-1">Quiz de fin de module</span>{!quiz && <span aria-label="réservé">🔒</span>}</>)}
+            {locked.map((v) => navBtn(v.id, <><span className="shrink-0 font-semibold tabular-nums text-blue-200">{v.id}</span><span className="flex-1">{v.title}</span><span className="shrink-0 whitespace-nowrap rounded-full bg-[#D6AC54]/20 px-2 py-0.5 text-xs font-semibold text-[#D6AC54]"><span aria-hidden="true">🔒 </span>Premium</span></>))}
+            {navBtn("quiz", <><span className="flex-1">Quiz de fin de module</span>{!quiz && <span className="shrink-0 whitespace-nowrap rounded-full bg-[#D6AC54]/20 px-2 py-0.5 text-xs font-semibold text-[#D6AC54]"><span aria-hidden="true">🔒 </span>Premium</span>}</>)}
             {navBtn("ressources", <span>Références et vocabulaire</span>)}
           </nav>
 
