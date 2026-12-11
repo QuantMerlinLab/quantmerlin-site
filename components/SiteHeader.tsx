@@ -121,7 +121,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center" onClick={close}>
-          <img src="/logo/logo1.svg" alt="QuantMerlin Analytics" className="h-12 w-auto" />
+          <img src="/logo/logo-header.png" alt="QuantMerlin Analytics" className="h-[52px] w-auto" />
         </Link>
 
         {/* Menu ordinateur : sous-rubriques au survol ou au clavier */}
