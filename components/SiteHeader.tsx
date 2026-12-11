@@ -23,6 +23,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Analyses de marché", href: "/Analyse" },
       { label: "Livres et publications", href: "/books" },
       { label: "Stratégies de trading", href: "/research", soon: true },
+      { label: "Bibliothèque de modèles", href: "/research", soon: true },
     ],
   },
   {
@@ -62,6 +63,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Trading Forex", href: "/academy/forex" },
       { label: "CFD", href: "/academy", soon: true },
       { label: "Futures", href: "/academy", soon: true },
+      { label: "Options : européennes et américaines", href: "/academy", soon: true },
       { label: "Bourse : indices et matières premières", href: "/academy", soon: true },
       { label: "Version Exclusive (manuel offert)", href: "/version-exclusive" },
     ],
