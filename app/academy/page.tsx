@@ -9,7 +9,7 @@ export default function AcademyPage() {
           QuantMerlin Academy
         </div>
 
-        <h1 className="text-5xl md:text-6xl font-black mb-6">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 break-words">
           Développez vos compétences en{" "}
           <span className="text-[#163A6B]">
             Finance et Investissement

@@ -3,6 +3,12 @@ export const metadata = {
   description: "Concevoir, tester et encadrer des stratégies de trading systématiques, avec une gestion du risque rigoureuse.",
 };
 
+// Sujets en préparation (anciennement annoncés dans le menu)
+const PROCHAINEMENT = [
+  "Backtest de stratégies",
+  "Optimisation de stratégies de trading",
+];
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0B1F3A]">
@@ -24,6 +30,17 @@ export default function Page() {
           <p className="mx-auto mt-5 max-w-xl text-[#374151]">
             Cette rubrique est en préparation. En attendant, découvrez nos formations.
           </p>
+          <div className="mx-auto mt-8 max-w-xl text-left">
+            <h2 className="text-center text-lg font-bold text-[#0B1F3A]">Prochainement</h2>
+            <ul className="mt-4 space-y-2">
+              {PROCHAINEMENT.map((sujet) => (
+                <li key={sujet} className="flex items-center justify-between gap-3 rounded-xl bg-[#EEF4FA] px-4 py-3 font-semibold text-[#163A6B]">
+                  <span>{sujet}</span>
+                  <span className="shrink-0 rounded-full bg-[#D6AC54]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8892E]">Bientôt</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <a
             href="/academy"
             className="mt-8 inline-block rounded-2xl bg-[#163A6B] px-6 py-3 font-bold text-white transition hover:bg-[#0B1F3A]"

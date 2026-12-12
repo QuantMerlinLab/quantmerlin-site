@@ -11,7 +11,7 @@ export default function QuantMerlinWebsite() {
         <div className="max-w-7xl mx-auto px-6 py-14 sm:py-24 grid lg:grid-cols-2 gap-10 sm:gap-14 items-center">
           <div>
             <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-slate-200 bg-[#EEF4FA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#163A6B] sm:text-sm">
-              Quantitative Finance &amp; Risk Analytics
+              Quantitative Finance, Risk Analytics &amp; Artificial Intelligence
             </p>
 
             <h1 className="mb-6 break-words text-4xl font-black leading-tight text-[#0B1F3A] sm:text-5xl md:text-6xl">
@@ -20,7 +20,7 @@ export default function QuantMerlinWebsite() {
             </h1>
 
             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-[#163A6B]">
-              Finance quantitative, modélisation des risques et intelligence artificielle au service de la décision financière.
+              QuantMerlin Analytics est une initiative indépendante spécialisée dans la finance quantitative, la gestion des risques financiers, la validation des modèles, l’intelligence artificielle et l’analyse de données. Notre mission : transformer les données, les modèles mathématiques et les méthodes statistiques en solutions analytiques rigoureuses pour comprendre les marchés, anticiper les risques et éclairer la décision.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -40,25 +40,38 @@ export default function QuantMerlinWebsite() {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg sm:p-10">
+          <div id="expertises" className="scroll-mt-28 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg sm:p-10">
             <h3 className="mb-6 text-3xl font-bold text-[#0B1F3A]">Nos domaines d’expertise</h3>
             <div className="space-y-2">
               {[
-                { icon: "📊", titre: "Recherche quantitative", texte: "Modèles, données et analyses de marché", href: "/research" },
-                { icon: "⚖️", titre: "Risques & portefeuille", texte: "Mesurer le risque, construire et protéger un portefeuille", href: "/risk-management" },
-                { icon: "🤖", titre: "IA financière", texte: "Machine learning et IA au service de la décision", href: "/financial-ai" },
-                { icon: "⚙️", titre: "Trading algorithmique", texte: "Stratégies systématiques, backtests et optimisation", href: "/trading-algorithmique" },
-                { icon: "📘", titre: "Académie", texte: "Formations : cryptomonnaie, Forex, options et plus", href: "/academy" },
-              ].map((d) => (
-                <Link key={d.titre} href={d.href} className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-[#EEF4FA]">
-                  <span className="text-3xl" aria-hidden="true">{d.icon}</span>
-                  <span className="flex-1">
-                    <span className="block font-semibold text-[#0B1F3A]">{d.titre}</span>
-                    <span className="block text-sm text-slate-600">{d.texte}</span>
-                  </span>
-                  <span aria-hidden="true" className="text-[#D6AC54] transition group-hover:translate-x-1">→</span>
-                </Link>
-              ))}
+                { icon: "📐", titre: "Quantitative Finance", texte: "Financial Engineering · Asset Pricing · Portfolio Optimization · Systematic Trading", href: "/trading-algorithmique" },
+                { icon: "⚖️", titre: "Financial Risk", texte: "Market Risk · Credit Risk · Liquidity Risk · Systemic Risk · Stress Testing", href: "/risk-management" },
+                { icon: "✅", titre: "Model Validation", texte: "Model Governance · Backtesting · Model Auditing · Statistical Validation" },
+                { icon: "🤖", titre: "AI & Machine Learning", texte: "Predictive Modeling · Deep Learning · Financial Forecasting · Responsible AI", href: "/financial-ai" },
+                { icon: "📊", titre: "Data Analytics", texte: "Data Engineering · Statistical Analysis · Data Visualization · Business Intelligence" },
+              ].map((d) => {
+                const contenu = (
+                  <>
+                    <span className="text-3xl" aria-hidden="true">{d.icon}</span>
+                    <span className="flex-1">
+                      <span className="block font-semibold text-[#0B1F3A]">{d.titre}</span>
+                      <span className="block text-sm text-slate-600">{d.texte}</span>
+                    </span>
+                  </>
+                );
+                // Piliers sans page dédiée (Model Validation, Data Analytics) : pas de lien, badge « Bientôt »
+                return d.href ? (
+                  <Link key={d.titre} href={d.href} className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-[#EEF4FA]">
+                    {contenu}
+                    <span aria-hidden="true" className="text-[#D6AC54] transition group-hover:translate-x-1">→</span>
+                  </Link>
+                ) : (
+                  <div key={d.titre} className="flex items-center gap-4 rounded-2xl p-3">
+                    {contenu}
+                    <span className="shrink-0 rounded-full bg-[#D6AC54]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8892E]">Bientôt</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -9,52 +9,46 @@ type NavItem = { label: string; href: string; children?: SubItem[] };
 // Menu principal : modifiez ici les libellés, les liens et les sous-rubriques
 const NAV_ITEMS: NavItem[] = [
   {
-    label: "Vidéos",
-    href: "/videos",
+    label: "Accueil",
+    href: "/",
+  },
+  {
+    label: "À propos",
+    href: "/about",
     children: [
-      { label: "Les grandes crises financières", href: "/videos" },
-      { label: "Vidéos de l’Académie", href: "/videos/academie" },
+      { label: "Présentation", href: "/about" },
+      { label: "Version Exclusive — livre blanc", href: "/version-exclusive" },
     ],
   },
   {
-    label: "Recherche quantitative",
+    label: "Expertises",
+    href: "/#expertises",
+    children: [
+      { label: "Quantitative Finance", href: "/trading-algorithmique" },
+      { label: "Financial Risk", href: "/risk-management" },
+      { label: "Model Validation", href: "/#expertises", soon: true },
+      { label: "AI & Machine Learning", href: "/financial-ai" },
+      { label: "Data Analytics", href: "/#expertises", soon: true },
+    ],
+  },
+  {
+    label: "Services",
+    href: "/services",
+  },
+  {
+    label: "Recherche & Projets",
     href: "/research",
     children: [
-      { label: "Analyses de marché", href: "/Analyse" },
-      { label: "Livres et publications", href: "/books" },
+      { label: "Quantitative Research", href: "/research" },
       { label: "Stratégies de trading", href: "/research/strategies" },
       { label: "Bibliothèque de modèles", href: "/research", soon: true },
-    ],
-  },
-  {
-    label: "Risques & portefeuille",
-    href: "/risk-management",
-    children: [
-      { label: "Gestion de portefeuille", href: "/risk-management", soon: true },
       { label: "Capital Lab", href: "/capital-lab" },
+      { label: "Research Papers", href: "/books" },
+      { label: "QuantMerlinLab — GitHub Projects", href: "https://github.com/QuantMerlinLab" },
     ],
   },
   {
-    label: "IA financière",
-    href: "/financial-ai",
-    children: [
-      { label: "Apprentissage automatique (machine learning, deep learning)", href: "/financial-ai", soon: true },
-      { label: "Analyse prédictive", href: "/financial-ai", soon: true },
-      { label: "Modèles de langage", href: "/financial-ai", soon: true },
-      { label: "Agents autonomes", href: "/financial-ai", soon: true },
-      { label: "Gouvernance de l’IA", href: "/financial-ai", soon: true },
-    ],
-  },
-  {
-    label: "Trading algorithmique",
-    href: "/trading-algorithmique",
-    children: [
-      { label: "Backtest de stratégies", href: "/trading-algorithmique", soon: true },
-      { label: "Optimisation de stratégies de trading", href: "/trading-algorithmique", soon: true },
-    ],
-  },
-  {
-    label: "Académie",
+    label: "Academy",
     href: "/academy",
     children: [
       { label: "Initiation à la cryptomonnaie", href: "/academy/crypto" },
@@ -65,18 +59,47 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Futures", href: "/academy", soon: true },
       { label: "Options : européennes et américaines", href: "/academy", soon: true },
       { label: "Bourse : indices et matières premières", href: "/academy", soon: true },
-      { label: "Version Exclusive (manuel offert)", href: "/version-exclusive" },
+      { label: "Vidéos éducatives", href: "/videos/academie" },
+    ],
+  },
+  {
+    label: "Risk Insights",
+    href: "/Analyse",
+    children: [
+      { label: "Analyses de marché", href: "/Analyse" },
+      { label: "Les grandes crises financières", href: "/videos" },
     ],
   },
   {
     label: "Contact",
     href: "/contact",
     children: [
-      { label: "À propos", href: "/about" },
       { label: "Nous contacter", href: "/contact" },
     ],
   },
 ];
+
+// Lien de sous-rubrique : <a> dans un nouvel onglet pour les adresses externes (http…), <Link> sinon
+function MenuLink({ sub, className, onClick }: { sub: SubItem; className: string; onClick?: () => void }) {
+  if (/^https?:\/\//.test(sub.href)) {
+    return (
+      <a href={sub.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+        <span>
+          {sub.label}
+          <span aria-hidden="true" className="ml-1 opacity-60">↗</span>
+          <span className="sr-only"> (nouvel onglet)</span>
+        </span>
+        {sub.soon && <SoonTag />}
+      </a>
+    );
+  }
+  return (
+    <Link href={sub.href} onClick={onClick} className={className}>
+      {sub.label}
+      {sub.soon && <SoonTag />}
+    </Link>
+  );
+}
 
 function SoonTag() {
   return (
@@ -143,14 +166,11 @@ export default function SiteHeader() {
                 <div className={`invisible absolute ${index >= NAV_ITEMS.length - 2 ? "right-0" : "left-0"} top-full z-50 pt-2 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100`}>
                   <div className="min-w-[16rem] max-w-[22rem] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
                     {item.children.map((sub) => (
-                      <Link
+                      <MenuLink
                         key={sub.label}
-                        href={sub.href}
+                        sub={sub}
                         className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0B1F3A] transition hover:bg-[#EEF4FA] hover:text-[#163A6B]"
-                      >
-                        {sub.label}
-                        {sub.soon && <SoonTag />}
-                      </Link>
+                      />
                     ))}
                   </div>
                 </div>
@@ -224,15 +244,12 @@ export default function SiteHeader() {
                   {item.children && expanded && (
                     <div className="mb-3 ml-1 border-l-2 border-[#D6AC54]/60 pl-4">
                       {item.children.map((sub) => (
-                        <Link
+                        <MenuLink
                           key={sub.label}
-                          href={sub.href}
+                          sub={sub}
                           onClick={close}
                           className="flex items-center justify-between py-2.5 text-[15px] text-white/85 transition hover:text-[#D6AC54]"
-                        >
-                          {sub.label}
-                          {sub.soon && <SoonTag />}
-                        </Link>
+                        />
                       ))}
                     </div>
                   )}
