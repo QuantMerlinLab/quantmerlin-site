@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 type SubItem = { label: string; href: string; soon?: boolean };
 type NavItem = { label: string; href: string; children?: SubItem[] };
@@ -109,17 +110,227 @@ function SoonTag() {
   );
 }
 
-function SearchField({ className = "" }: { className?: string }) {
+function SearchIcon({ className }: { className: string }) {
   return (
-    <div className={`relative w-full ${className}`}>
-      <input
-        type="text"
-        placeholder="Rechercher une analyse..."
-        className="w-full rounded-full border border-slate-300 bg-white py-2 pl-12 pr-4 text-sm text-[#0B1F3A] outline-none transition focus:border-[#163A6B] focus:ring-2 focus:ring-[#163A6B]/20"
-      />
-      <svg xmlns="http://www.w3.org/2000/svg" className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+  );
+}
+
+/* ---------- Recherche sur le site ---------- */
+
+type SearchEntry = { titre: string; href: string; rubrique: string; motsCles: string[]; soon?: boolean };
+
+// Pages supplémentaires de l'index de recherche.
+// N'ajoutez ici que des titres et des mots-clés : jamais de texte de leçon ni de quiz.
+const PAGES_RECHERCHE: SearchEntry[] = [
+  { titre: "Formation Forex", href: "/academy/forex", rubrique: "Academy", motsCles: ["forex", "change", "devises", "BEAC", "FCFA"] },
+  { titre: "Formation crypto", href: "/academy/crypto", rubrique: "Academy", motsCles: ["bitcoin", "blockchain", "cryptomonnaie"] },
+  { titre: "FX Carry Trade", href: "/research/strategies/fx-carry-trade", rubrique: "Recherche & Projets", motsCles: ["carry", "portage", "USD/JPY", "VaR", "régimes"] },
+  { titre: "Services", href: "/services", rubrique: "Services", motsCles: ["services", "accompagnement"] },
+  { titre: "À propos", href: "/about", rubrique: "À propos", motsCles: ["présentation", "qui sommes-nous"] },
+  { titre: "Livre blanc", href: "/version-exclusive", rubrique: "À propos", motsCles: ["livre blanc", "version exclusive"] },
+];
+
+// Ignore les accents et les majuscules
+function normaliser(texte: string) {
+  return texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+// Index construit à partir du menu (rubriques et sous-rubriques) et des pages supplémentaires
+const INDEX_RECHERCHE: SearchEntry[] = (() => {
+  const entrees: SearchEntry[] = [];
+  for (const item of NAV_ITEMS) {
+    entrees.push({ titre: item.label, href: item.href, rubrique: "Rubrique principale", motsCles: [] });
+    for (const sub of item.children ?? []) {
+      entrees.push({ titre: sub.label, href: sub.href, rubrique: item.label, motsCles: [], soon: sub.soon });
+    }
+  }
+  // Pages supplémentaires : complètent une entrée du menu au même titre et même lien, sinon s'ajoutent
+  for (const page of PAGES_RECHERCHE) {
+    const existante = entrees.find((e) => e.href === page.href && normaliser(e.titre) === normaliser(page.titre));
+    if (existante) existante.motsCles.push(...page.motsCles);
+    else entrees.push({ ...page, motsCles: [...page.motsCles] });
+  }
+  return entrees;
+})();
+
+const INDEX_NORMALISE = INDEX_RECHERCHE.map((entree) => ({
+  entree,
+  titre: normaliser(entree.titre),
+  texte: normaliser([entree.titre, entree.rubrique, ...entree.motsCles].join(" ")),
+}));
+
+function rechercher(requete: string): SearchEntry[] {
+  const mots = normaliser(requete).split(/\s+/).filter(Boolean);
+  if (mots.length === 0) return [];
+  return INDEX_NORMALISE.filter((e) => mots.every((m) => e.texte.includes(m)))
+    .map((e) => ({ e, score: e.titre.startsWith(mots[0]) ? 0 : e.titre.includes(mots[0]) ? 1 : 2 }))
+    .sort((a, b) => a.score - b.score)
+    .map(({ e }) => e.entree);
+}
+
+const estExterne = (href: string) => /^https?:\/\//.test(href);
+
+function SearchDialog({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
+  const [requete, setRequete] = useState("");
+  const [actif, setActif] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const resultats = useMemo(() => rechercher(requete), [requete]);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    setActif(0);
+  }, [requete]);
+
+  useEffect(() => {
+    document.getElementById(`recherche-resultat-${actif}`)?.scrollIntoView({ block: "nearest" });
+  }, [actif]);
+
+  const ouvrir = (entree: SearchEntry) => {
+    onClose();
+    if (estExterne(entree.href)) window.open(entree.href, "_blank", "noopener,noreferrer");
+    else router.push(entree.href);
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+    } else if (e.key === "ArrowDown" && resultats.length > 0) {
+      e.preventDefault();
+      setActif((i) => (i + 1) % resultats.length);
+    } else if (e.key === "ArrowUp" && resultats.length > 0) {
+      e.preventDefault();
+      setActif((i) => (i - 1 + resultats.length) % resultats.length);
+    } else if (e.key === "Enter" && e.target === inputRef.current && resultats[actif]) {
+      e.preventDefault();
+      ouvrir(resultats[actif]);
+    } else if (e.key === "Tab" && dialogRef.current) {
+      // Garde le focus dans la fenêtre
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>("input, button, [href]:not([tabindex='-1'])");
+      const premier = focusables[0];
+      const dernier = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === premier) {
+        e.preventDefault();
+        dernier.focus();
+      } else if (!e.shiftKey && document.activeElement === dernier) {
+        e.preventDefault();
+        premier.focus();
+      }
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-start justify-center bg-[#0B1F3A]/60 px-4 pt-[12vh] backdrop-blur-sm"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Rechercher sur le site"
+        onKeyDown={onKeyDown}
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+      >
+        <div className="flex items-center gap-3 border-b border-slate-200 px-4">
+          <SearchIcon className="h-5 w-5 shrink-0 text-slate-400" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={requete}
+            onChange={(e) => setRequete(e.target.value)}
+            placeholder="Rechercher sur le site…"
+            aria-label="Rechercher sur le site"
+            role="combobox"
+            aria-expanded={resultats.length > 0}
+            aria-controls="recherche-resultats"
+            aria-autocomplete="list"
+            aria-activedescendant={resultats.length > 0 ? `recherche-resultat-${actif}` : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent py-4 text-base text-[#0B1F3A] outline-none placeholder:text-slate-400"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer la recherche"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-2xl leading-none text-slate-500 transition hover:bg-[#EEF4FA] hover:text-[#0B1F3A]"
+          >
+            ×
+          </button>
+        </div>
+
+        {requete.trim() !== "" && (
+          <div className="max-h-[60vh] overflow-y-auto p-2">
+            {resultats.length > 0 ? (
+              <ul id="recherche-resultats" role="listbox" aria-label="Résultats de la recherche">
+                {resultats.map((entree, i) => {
+                  const classe = `flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition ${
+                    i === actif ? "bg-[#EEF4FA] text-[#163A6B]" : "text-[#0B1F3A] hover:bg-slate-50"
+                  }`;
+                  const contenu = (
+                    <>
+                      <span className="min-w-0">
+                        <span className="block font-semibold">
+                          {entree.titre}
+                          {estExterne(entree.href) && (
+                            <>
+                              <span aria-hidden="true" className="ml-1 opacity-60">↗</span>
+                              <span className="sr-only"> (nouvel onglet)</span>
+                            </>
+                          )}
+                        </span>
+                        <span className="block text-xs text-slate-500">{entree.rubrique}</span>
+                      </span>
+                      {entree.soon && <SoonTag />}
+                    </>
+                  );
+                  return (
+                    <li
+                      key={`${entree.href}-${entree.titre}`}
+                      id={`recherche-resultat-${i}`}
+                      role="option"
+                      aria-selected={i === actif}
+                      onMouseEnter={() => setActif(i)}
+                    >
+                      {estExterne(entree.href) ? (
+                        <a href={entree.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} onClick={onClose} className={classe}>
+                          {contenu}
+                        </a>
+                      ) : (
+                        <Link href={entree.href} tabIndex={-1} onClick={onClose} className={classe}>
+                          {contenu}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="px-4 py-6 text-center text-sm text-slate-600" role="status">
+                Aucun résultat — essayez un autre mot ou{" "}
+                <Link href="/contact" onClick={onClose} className="font-semibold text-[#163A6B] underline underline-offset-2 hover:text-[#B8892E]">
+                  contactez-nous
+                </Link>
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="hidden border-t border-slate-200 px-4 py-2 text-xs text-slate-500 sm:block">
+          ↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer
+        </div>
+      </div>
     </div>
   );
 }
@@ -127,18 +338,52 @@ function SearchField({ className = "" }: { className?: string }) {
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const focusAvantRecherche = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = open || searchOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [open, searchOpen]);
 
   const close = () => {
     setOpen(false);
     setOpenGroup(null);
   };
+
+  const ouvrirRecherche = () => {
+    focusAvantRecherche.current = document.activeElement as HTMLElement | null;
+    close();
+    setSearchOpen(true);
+  };
+
+  const fermerRecherche = () => {
+    setSearchOpen(false);
+    // Rend le focus à l'élément qui avait ouvert la recherche (s'il est encore visible)
+    const precedent = focusAvantRecherche.current;
+    requestAnimationFrame(() => {
+      if (precedent && precedent.isConnected && precedent.offsetParent !== null) precedent.focus();
+    });
+  };
+
+  // Ctrl + K (ou Cmd + K sur Mac) ouvre la recherche
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (!searchOpen) {
+          focusAvantRecherche.current = document.activeElement as HTMLElement | null;
+          setOpen(false);
+          setOpenGroup(null);
+          setSearchOpen(true);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
@@ -178,6 +423,16 @@ export default function SiteHeader() {
             </div>
           ))}
           <div className="ml-3 flex shrink-0 items-center gap-2 border-l border-slate-200 pl-4">
+            <button
+              type="button"
+              onClick={ouvrirRecherche}
+              aria-label="Rechercher sur le site (Ctrl + K)"
+              title="Rechercher (Ctrl + K)"
+              aria-haspopup="dialog"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#163A6B] transition hover:bg-[#EEF4FA]"
+            >
+              <SearchIcon className="h-5 w-5" />
+            </button>
             <Link href="/sign-in" className="whitespace-nowrap rounded-lg px-3 py-2 text-[#163A6B] transition hover:bg-[#EEF4FA]">
               Sign in
             </Link>
@@ -187,7 +442,17 @@ export default function SiteHeader() {
           </div>
         </nav>
 
-        {/* Bouton menu : téléphones, tablettes et petits portables */}
+        {/* Loupe et bouton menu : téléphones, tablettes et petits portables */}
+        <div className="flex items-center gap-2 min-[1360px]:hidden">
+        <button
+          type="button"
+          onClick={ouvrirRecherche}
+          aria-label="Rechercher sur le site"
+          aria-haspopup="dialog"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-[#163A6B] transition hover:bg-[#EEF4FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163A6B]"
+        >
+          <SearchIcon className="h-5 w-5" />
+        </button>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -202,7 +467,10 @@ export default function SiteHeader() {
             <span className={`absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? "top-[7px] -rotate-45" : "top-[14px]"}`} />
           </span>
         </button>
+        </div>
       </div>
+
+      {searchOpen && <SearchDialog onClose={fermerRecherche} />}
 
       {/* Panneau du menu mobile */}
       <div id="menu-mobile" hidden={!open} className="border-t border-[#163A6B] bg-gradient-to-b from-[#0B1F3A] to-[#102B5C] min-[1360px]:hidden">
@@ -215,7 +483,15 @@ export default function SiteHeader() {
               Sign up
             </Link>
           </div>
-          <SearchField />
+          <button
+            type="button"
+            onClick={ouvrirRecherche}
+            aria-haspopup="dialog"
+            className="relative flex w-full items-center rounded-full border border-slate-300 bg-white py-2 pl-12 pr-4 text-left text-sm text-slate-400 transition hover:border-[#163A6B]"
+          >
+            <SearchIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+            Rechercher sur le site…
+          </button>
           <nav className="mt-4 flex flex-col" aria-label="Menu principal">
             {NAV_ITEMS.map((item) => {
               const expanded = openGroup === item.label;

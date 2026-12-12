@@ -1,4 +1,68 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+// Icônes au trait des domaines d'expertise (SVG écrit directement, couleur héritée du parent)
+const ICONES_EXPERTISE: Record<string, ReactNode> = {
+  // Courbe de graphique
+  courbe: (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="M7 15l4-4 3 3 5-6" />
+      <path d="M15 8h4v4" />
+    </>
+  ),
+  // Bouclier
+  bouclier: (
+    <>
+      <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+      <path d="M12 8v5" />
+      <path d="M12 16h.01" />
+    </>
+  ),
+  // Loupe avec coche
+  loupe: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M20 20l-4.8-4.8" />
+      <path d="M7.8 10.6l1.9 1.9 3.6-3.8" />
+    </>
+  ),
+  // Puce électronique
+  puce: (
+    <>
+      <rect x="7" y="7" width="10" height="10" rx="1.5" />
+      <rect x="10" y="10" width="4" height="4" rx="0.5" />
+      <path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4" />
+    </>
+  ),
+  // Histogramme
+  histogramme: (
+    <>
+      <path d="M3 21h18" />
+      <rect x="5" y="12" width="3" height="9" rx="0.5" />
+      <rect x="10.5" y="6" width="3" height="15" rx="0.5" />
+      <rect x="16" y="9" width="3" height="12" rx="0.5" />
+    </>
+  ),
+};
+
+function ExpertiseIcon({ nom }: { nom: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-6 w-6"
+      aria-hidden="true"
+    >
+      {ICONES_EXPERTISE[nom]}
+    </svg>
+  );
+}
 
 export default function QuantMerlinWebsite() {
   return (
@@ -10,7 +74,7 @@ export default function QuantMerlinWebsite() {
 
         <div className="max-w-7xl mx-auto px-6 py-14 sm:py-24 grid lg:grid-cols-2 gap-10 sm:gap-14 items-center">
           <div>
-            <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-slate-200 bg-[#EEF4FA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#163A6B] sm:text-sm">
+            <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-slate-200 bg-[#EEF4FA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#163A6B] sm:text-sm lg:px-3 lg:text-[11px] lg:tracking-[0.03em] xl:px-4 xl:text-sm xl:tracking-[0.04em]">
               Quantitative Finance, Risk Analytics &amp; Artificial Intelligence
             </p>
 
@@ -44,15 +108,17 @@ export default function QuantMerlinWebsite() {
             <h3 className="mb-6 text-3xl font-bold text-[#0B1F3A]">Nos domaines d’expertise</h3>
             <div className="space-y-2">
               {[
-                { icon: "📐", titre: "Quantitative Finance", texte: "Financial Engineering · Asset Pricing · Portfolio Optimization · Systematic Trading", href: "/trading-algorithmique" },
-                { icon: "⚖️", titre: "Financial Risk", texte: "Market Risk · Credit Risk · Liquidity Risk · Systemic Risk · Stress Testing", href: "/risk-management" },
-                { icon: "✅", titre: "Model Validation", texte: "Model Governance · Backtesting · Model Auditing · Statistical Validation" },
-                { icon: "🤖", titre: "AI & Machine Learning", texte: "Predictive Modeling · Deep Learning · Financial Forecasting · Responsible AI", href: "/financial-ai" },
-                { icon: "📊", titre: "Data Analytics", texte: "Data Engineering · Statistical Analysis · Data Visualization · Business Intelligence" },
+                { icon: "courbe", titre: "Quantitative Finance", texte: "Financial Engineering · Asset Pricing · Portfolio Optimization · Systematic Trading", href: "/trading-algorithmique" },
+                { icon: "bouclier", titre: "Financial Risk", texte: "Market Risk · Credit Risk · Liquidity Risk · Systemic Risk · Stress Testing", href: "/risk-management" },
+                { icon: "loupe", titre: "Model Validation", texte: "Model Governance · Backtesting · Model Auditing · Statistical Validation" },
+                { icon: "puce", titre: "AI & Machine Learning", texte: "Predictive Modeling · Deep Learning · Financial Forecasting · Responsible AI", href: "/financial-ai" },
+                { icon: "histogramme", titre: "Data Analytics", texte: "Data Engineering · Statistical Analysis · Data Visualization · Business Intelligence" },
               ].map((d) => {
                 const contenu = (
                   <>
-                    <span className="text-3xl" aria-hidden="true">{d.icon}</span>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#D6AC54]/15 text-[#163A6B]">
+                      <ExpertiseIcon nom={d.icon} />
+                    </span>
                     <span className="flex-1">
                       <span className="block font-semibold text-[#0B1F3A]">{d.titre}</span>
                       <span className="block text-sm text-slate-600">{d.texte}</span>
