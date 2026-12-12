@@ -17,7 +17,7 @@ const NAV_ITEMS: NavItem[] = [
     href: "/about",
     children: [
       { label: "Présentation", href: "/about" },
-      { label: "Version Exclusive — livre blanc", href: "/version-exclusive" },
+      { label: "Livre blanc", href: "/version-exclusive" },
     ],
   },
   {
@@ -41,10 +41,10 @@ const NAV_ITEMS: NavItem[] = [
     children: [
       { label: "Quantitative Research", href: "/research" },
       { label: "Stratégies de trading", href: "/research/strategies" },
-      { label: "Bibliothèque de modèles", href: "/research", soon: true },
+      { label: "Model Library", href: "/research", soon: true },
       { label: "Capital Lab", href: "/capital-lab" },
       { label: "Research Papers", href: "/books" },
-      { label: "QuantMerlinLab — GitHub Projects", href: "https://github.com/QuantMerlinLab" },
+      { label: "GitHub", href: "https://github.com/QuantMerlinLab" },
     ],
   },
   {
@@ -57,8 +57,8 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Trading Forex", href: "/academy/forex" },
       { label: "CFD", href: "/academy", soon: true },
       { label: "Futures", href: "/academy", soon: true },
-      { label: "Options : européennes et américaines", href: "/academy", soon: true },
-      { label: "Bourse : indices et matières premières", href: "/academy", soon: true },
+      { label: "Options", href: "/academy", soon: true },
+      { label: "Bourse", href: "/academy", soon: true },
       { label: "Vidéos éducatives", href: "/videos/academie" },
     ],
   },
