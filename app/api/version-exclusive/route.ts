@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = 'QuantMerlin Analytics <contact@quantmerlinanalytics.com>';
 const REPLY_TO = 'contact@quantmerlinanalytics.com';
 const PDF_URL =
-  'https://www.quantmerlinanalytics.com/pdf/QMA_Manuel_Intelligence_Financiere_PREMIUM.pdf?v=2027';
+  'https://www.quantmerlinanalytics.com/pdf/QMA_Manuel_Intelligence_Financiere_PREMIUM.pdf?v=2027b';
 
 // Empêche qu'un visiteur glisse du HTML (liens, images) dans les e-mails envoyés au nom de votre domaine
 function escapeHtml(value: string) {
