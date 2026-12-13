@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = 'QuantMerlin Analytics <contact@quantmerlinanalytics.com>';
 const REPLY_TO = 'contact@quantmerlinanalytics.com';
 const PDF_URL =
-  'https://www.quantmerlinanalytics.com/pdf/QMA_Manuel_Intelligence_Financiere_PREMIUM.pdf';
+  'https://www.quantmerlinanalytics.com/pdf/QMA_Manuel_Intelligence_Financiere_PREMIUM.pdf?v=2027';
 
 // Empêche qu'un visiteur glisse du HTML (liens, images) dans les e-mails envoyés au nom de votre domaine
 function escapeHtml(value: string) {
@@ -35,13 +35,13 @@ export async function POST(req: Request) {
       from: FROM,
       to: email,
       replyTo: REPLY_TO,
-      subject: 'Votre Manuel d’Intelligence Financière Premium',
+      subject: 'Votre Livre blanc QuantMerlin Analytics — Édition 2027',
       // Version texte : Yahoo et Outlook se méfient des e-mails uniquement en HTML
       text: [
         `Bonjour ${firstName},`,
         '',
         'Merci pour votre intérêt envers QuantMerlin Analytics.',
-        "Votre Version Exclusive du Manuel d'Intelligence Financière Premium est disponible ici :",
+        "Votre Livre blanc 2027 — L'intelligence financière moderne est disponible ici :",
         PDF_URL,
         '',
         "Bonne lecture et bienvenue dans l'univers QuantMerlin Analytics.",
@@ -54,10 +54,10 @@ export async function POST(req: Request) {
           <h1 style="color:#0B1F3A;">QuantMerlin Analytics</h1>
           <h2 style="color:#163A6B;">Bonjour ${safeName},</h2>
           <p>Merci pour votre intérêt envers QuantMerlin Analytics.</p>
-          <p>Votre Version Exclusive du Manuel d'Intelligence Financière Premium est disponible.</p>
+          <p>Votre Livre blanc 2027 — L'intelligence financière moderne est disponible.</p>
           <div style="margin:30px 0;">
             <a href="${PDF_URL}" style="background-color:#163A6B;color:#FFFFFF;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:bold;">
-              Télécharger la Version Exclusive
+              Télécharger le Livre blanc
             </a>
           </div>
           <p>Bonne lecture et bienvenue dans l'univers QuantMerlin Analytics.</p>

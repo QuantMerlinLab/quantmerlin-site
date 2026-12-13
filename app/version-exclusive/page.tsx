@@ -58,7 +58,7 @@ export default function VersionExclusivePage() {
             <span className="text-[#163A6B]">
               Version Exclusive
             </span>{" "}
-            du Manuel d'Intelligence Financière Premium
+            du Livre blanc 2027 — L'intelligence financière moderne
           </h1>
 
           <p className="text-xl text-[#374151] max-w-3xl mb-10">
@@ -99,45 +99,18 @@ export default function VersionExclusivePage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-[#0B1F3A] p-8 rounded-3xl border border-[#163A6B]/30">
-              <h3 className="text-2xl font-bold text-[#EEF4FA] mb-4">
-                💡 Intelligence Financière
-              </h3>
-              <p className="text-white/90">
-                Les principes fondamentaux qui distinguent les bâtisseurs
-                de patrimoine des simples consommateurs.
-              </p>
-            </div>
-
-            <div className="bg-[#0B1F3A] p-8 rounded-3xl border border-[#163A6B]/30">
-              <h3 className="text-2xl font-bold text-[#EEF4FA] mb-4">
-                🏛️ Construction du Patrimoine
-              </h3>
-              <p className="text-white/90">
-                Les systèmes permettant de transformer progressivement
-                son revenu en actifs durables.
-              </p>
-            </div>
-
-            <div className="bg-[#0B1F3A] p-8 rounded-3xl border border-[#163A6B]/30">
-              <h3 className="text-2xl font-bold text-[#EEF4FA] mb-4">
-                📈 Investissement
-              </h3>
-              <p className="text-white/90">
-                Les bases nécessaires pour comprendre les marchés financiers
-                et prendre des décisions plus éclairées.
-              </p>
-            </div>
-
-            <div className="bg-[#0B1F3A] p-8 rounded-3xl border border-[#163A6B]/30">
-              <h3 className="text-2xl font-bold text-[#EEF4FA] mb-4">
-                ⚖️ Gestion du Risque
-              </h3>
-              <p className="text-white/90">
-                Pourquoi protéger son capital est aussi important
-                que rechercher la performance.
-              </p>
-            </div>
+            {[
+              "Notre histoire et notre philosophie",
+              "Finance quantitative : rendement, volatilité, allocation",
+              "Gestion des risques : VaR, Expected Shortfall, risque de crédit, stress tests",
+              "Intelligence artificielle et gouvernance des modèles",
+              "Nos projets de recherche",
+              "The QuantMerlin Wealth Framework™ et le Q.M.A. Framework™",
+            ].map((titre) => (
+              <div key={titre} className="bg-[#0B1F3A] p-8 rounded-3xl border border-[#163A6B]/30">
+                <h3 className="text-2xl font-bold text-[#EEF4FA]">{titre}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -171,8 +144,8 @@ export default function VersionExclusivePage() {
 
             <p className="text-center text-white/90 mb-8">
               📩 Entrez votre prénom et votre adresse email pour recevoir
-              immédiatement votre exemplaire gratuit du Manuel d'Intelligence
-              Financière Premium-Version Exclusive.
+              immédiatement votre exemplaire gratuit du Livre blanc 2027 —
+              L'intelligence financière moderne.
             </p>
 
             <div className="space-y-6">
