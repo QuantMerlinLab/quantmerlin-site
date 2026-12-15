@@ -130,6 +130,7 @@ const PAGES_RECHERCHE: SearchEntry[] = [
   { titre: "FX Carry Trade", href: "/research/strategies/fx-carry-trade", rubrique: "Recherche & Projets", motsCles: ["carry", "portage", "USD/JPY", "VaR", "régimes"] },
   { titre: "Services", href: "/services", rubrique: "Services", motsCles: ["services", "accompagnement"] },
   { titre: "À propos", href: "/about", rubrique: "À propos", motsCles: ["présentation", "qui sommes-nous"] },
+  { titre: "Épisode 1 — La Tulipomanie de 1637", href: "/videos/tulipomanie-1637", rubrique: "Risk Insights", motsCles: ["tulipomanie", "tulipe", "1637", "bulle spéculative", "crise financière", "épisode 1"] },
   { titre: "Livre blanc", href: "/version-exclusive", rubrique: "À propos", motsCles: ["livre blanc", "version exclusive"] },
 ];
 

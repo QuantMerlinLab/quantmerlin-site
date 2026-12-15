@@ -1,15 +1,18 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Vidéos | QuantMerlin Analytics",
   description:
     "Les grandes crises financières racontées en vidéo : le récit, puis les risques, les signaux d’alerte et les décisions à préparer.",
 };
 
-const EPISODES = [
+const EPISODES: { numero: number; titre: string; lieu: string; resume: string; href?: string }[] = [
   {
     numero: 1,
     titre: "La tulipomanie",
     lieu: "Provinces-Unies · 1636–1637",
     resume: "Contrats à terme sur des bulbes, prix qui s’envolent puis s’effondrent : la première bulle spéculative documentée.",
+    href: "/videos/tulipomanie-1637",
   },
   {
     numero: 2,
@@ -48,9 +51,18 @@ export default function VideosPage() {
               <h2 className="mt-4 text-2xl font-black">{ep.titre}</h2>
               <p className="mt-1 text-sm font-semibold text-[#163A6B]">{ep.lieu}</p>
               <p className="mt-4 flex-1 leading-relaxed text-[#374151]">{ep.resume}</p>
-              <span className="mt-6 inline-block w-fit rounded-xl bg-[#EEF4FA] px-4 py-2 text-sm font-semibold text-[#163A6B]">
-                Vidéo bientôt en ligne ici
-              </span>
+              {ep.href ? (
+                <Link
+                  href={ep.href}
+                  className="mt-6 inline-block w-fit rounded-xl bg-[#163A6B] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0B1F3A]"
+                >
+                  Voir l’épisode {ep.numero} →
+                </Link>
+              ) : (
+                <span className="mt-6 inline-block w-fit rounded-xl bg-[#EEF4FA] px-4 py-2 text-sm font-semibold text-[#163A6B]">
+                  Vidéo bientôt en ligne ici
+                </span>
+              )}
             </article>
           ))}
         </div>
